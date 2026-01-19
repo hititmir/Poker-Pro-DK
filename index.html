@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Poker Pro DK</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="vfx-overlay" class="vfx-layer"></div>
+
+    <div id="login-screen" class="login-container">
+        <h1>POKER CASINO</h1>
+        <div class="login-box">
+            <input type="text" id="username" placeholder="Внеси име" autocomplete="off">
+            
+            <div class="age-check-wrapper" onclick="toggleCheck()">
+                <div id="custom-checkbox" class="custom-checkbox"></div>
+                <input type="checkbox" id="age-confirm" style="display:none;">
+                <label>Потврдувам дека имам 18+ години</label>
+            </div>
+
+            <button id="login-btn">ВЛЕЗИ</button>
+            <button id="guest-btn">ИГРАЈ КАКО ГОСТИН</button>
+        </div>
+    </div>
+
+    <div id="main-game" class="game-container" style="display:none;">
+        <div class="user-header">
+            <div class="user-info">Играч: <span id="display-user"></span></div>
+            <button id="logout-btn" onclick="poker.logout()">ОДЈАВИ</button>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-item">Пари: $<span id="balance">1000</span></div>
+            <div class="stat-item">Пот (Pot): $<span id="pot">0</span></div>
+        </div>
+
+        <div id="game-table">
+            <div id="dealer-bubble" class="bubble" style="display:none;"></div>
+            
+            <div class="opponents-row">
+                <div class="bot-box">
+                    <span>Марко</span>
+                    <div id="bot1-cards" class="mini-cards"></div>
+                </div>
+                <div class="bot-box">
+                    <span>Петар</span>
+                    <div id="bot2-cards" class="mini-cards"></div>
+                </div>
+                <div class="bot-box">
+                    <span>Ана</span>
+                    <div id="bot3-cards" class="mini-cards"></div>
+                </div>
+            </div>
+
+            <div class="community-section">
+                <div id="table-chips" style="height:40px; position:relative;"></div>
+                <h3>ЗАЕДНИЧКИ КАРТИ</h3>
+                <div id="community-cards" class="cards-area"></div>
+                <h2 id="winner-text"></h2>
+            </div>
+
+            <div class="player-section">
+                <h3>ВАША РАКА</h3>
+                <div id="player-cards" class="cards-area"></div>
+            </div>
+        </div>
+
+        <div id="betting-section">
+            <div class="chips-container">
+                <img src="./cards/chip10.png" class="chip" data-value="10" alt="10">
+                <img src="./cards/chip50.png" class="chip" data-value="50" alt="50">
+                <img src="./cards/chip100.png" class="chip" data-value="100" alt="100">
+            </div>
+            <div class="controls">
+                <button id="fold-btn" onclick="location.reload()" style="background:#8e1a1a; color:white;">FOLD</button>
+                <button id="deal-btn">ПОДЕЛИ</button>
+                <button id="next-hand-btn" style="display:none;">СЛЕДНА ПАРТИЈА</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
